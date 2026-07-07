@@ -1,0 +1,25 @@
+video_file: /home/brgm/v2t-decoder-project/v2t-decoder/../20260630/Заступник.m4a
+output_dir: /home/brgm/v2t-decoder-project/v2t-decoder/output_20260630
+mode: production
+
+# 20260630 files are mono .m4a recordings with one audio stream at index 0.
+demo_duration_sec: 60
+fragment_size_min: 5
+max_video_duration_sec: 14400
+
+whisper_model: base
+device: auto
+language: uk
+initial_prompt: "Ukrainian speech. Russian may appear. Do not translate. Transcribe verbatim."
+beam_size: 5
+vad_filter: true
+
+preferred_stream_index: 0
+s1_channel: FL
+s2_channel: FR
+
+enable_channel_prescan: false
+prescan_duration_sec: 8
+
+audio_bitrate: 128k
+min_text_len: 2

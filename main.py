@@ -18,15 +18,15 @@ from src.ffmpeg_handler import FFmpegHandler
 from src.logger import ProcessingLogger
 from src.whisper_handler import WhisperHandler
 
-SUPPORTED_VIDEO_EXT = {".mkv", ".mp4"}
+SUPPORTED_INPUT_EXT = {".m4a", ".mkv", ".mp4"}
 
 
 def _validate_video_file(video_file: Path) -> None:
     if not video_file.exists():
-        raise FileNotFoundError(f"Video file not found: {video_file}")
-    if video_file.suffix.lower() not in SUPPORTED_VIDEO_EXT:
+        raise FileNotFoundError(f"Input file not found: {video_file}")
+    if video_file.suffix.lower() not in SUPPORTED_INPUT_EXT:
         raise UnsupportedFormatError(
-            f"Unsupported input format: {video_file.suffix}. Supported: {sorted(SUPPORTED_VIDEO_EXT)}"
+            f"Unsupported input format: {video_file.suffix}. Supported: {sorted(SUPPORTED_INPUT_EXT)}"
         )
 
 
